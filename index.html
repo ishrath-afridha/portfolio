@@ -1,117 +1,552 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ishrath Portfolio</title>
-</head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portfolio of Ishrath Afridha Hussain B — BCA student, full stack developer, and non-voice customer support professional open to remote work." />
+<link rel="icon" href="data:," />
+<title>Ishrath Afridha Hussain B — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-body {
-    margin: 0;
-    font-family: 'Times New Roman', Times, serif;
-    background: linear-gradient(to right, #141e30, #243b55);
-    color: black;
-}
+  :root{
+    --bg:#f4f3f8;
+    --surface:#ffffff;
+    --surface-2:#eceaf4;
+    --ink:#17142e;
+    --muted:#5b5673;
+    --line:#ddd9ec;
+    --navy:#1b1740;
+    --navy-2:#241d55;
+    --purple:#6d28d9;
+    --purple-soft:#ede9fe;
+    --violet:#8b5cf6;
+    --on-navy:#f3f1ff;
+    --on-navy-muted:#c4bfe0;
+    --accent-line:#a78bfa;
+    --shadow:0 18px 45px rgba(27,23,64,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#100e22;
+      --surface:#1a1733;
+      --surface-2:#221e42;
+      --ink:#f1efff;
+      --muted:#b6b1d1;
+      --line:#332d5c;
+      --navy:#171336;
+      --navy-2:#201a4a;
+      --purple:#a78bfa;
+      --purple-soft:#2a2352;
+      --violet:#a78bfa;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 
-.container {
-    width: 80%;
-    margin: auto;
-    padding: 20px;
-    width: 60%;
-    margin: auto;
-}
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:6px;min-height:58px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+  .nav a{
+    text-decoration:none;font-weight:600;font-size:.93rem;color:var(--muted);
+    padding:9px 13px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center;
+  }
+  .nav a:hover{color:var(--ink);background:var(--surface-2)}
+  .nav a.active{color:var(--purple);background:var(--purple-soft)}
+  .nav .nav-cta{margin-left:auto;background:var(--navy);color:var(--on-navy);padding:9px 18px}
+  .nav .nav-cta:hover{background:var(--navy-2);color:#fff}
+  @media (prefers-color-scheme: dark){
+    .nav .nav-cta{background:var(--purple);color:#171336}
+    .nav .nav-cta:hover{background:var(--violet);color:#171336}
+  }
 
-.card {
-    background: white;
-    margin: 20px 0;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(560px 320px at 88% -10%, rgba(139,92,246,.38), transparent 65%),
+      linear-gradient(150deg,var(--navy-2),var(--navy) 62%);
+    color:var(--on-navy);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.35fr .85fr;gap:44px;
+    padding:64px 0 60px;align-items:center;
+  }
+  .hero .open-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(167,139,250,.55);border-radius:999px;
+    padding:6px 14px;font-size:.86rem;font-weight:600;color:#ddd6fe;margin-bottom:20px;
+  }
+  .open-badge .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none}
+  .hero h1{font-size:clamp(2.15rem,5.4vw,3.55rem);font-weight:800}
+  .hero .headline{margin-top:16px;font-size:clamp(1.02rem,2.2vw,1.2rem);color:var(--on-navy-muted);max-width:34em}
+  .hero .headline strong{color:#fff;font-weight:700}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 24px;border-radius:12px;
+    font-weight:700;font-size:.98rem;text-decoration:none;border:1px solid transparent;
+    cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--purple);color:#fff}
+  .btn-primary:hover{background:#7c3aed}
+  @media (prefers-color-scheme: dark){.btn-primary{background:#7c3aed}.btn-primary:hover{background:#8b5cf6}}
+  .btn-ghost{border-color:rgba(196,191,224,.5);color:var(--on-navy);background:transparent}
+  .btn-ghost:hover{border-color:#c4bfe0;background:rgba(255,255,255,.06)}
+  .hero-contact{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;font-size:.95rem}
+  .hero-contact a{color:#ddd6fe;text-decoration:none;padding:6px 0;min-height:36px;display:inline-flex;align-items:center;gap:8px}
+  .hero-contact a:hover{text-decoration:underline;text-underline-offset:3px}
+  .hero-contact svg{flex:none;opacity:.85}
 
-.card:hover {
-    transform: translateY(-5px);
-    transition: 0.3s;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-}
+  .ready-card{
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(196,191,224,.28);
+    border-radius:var(--radius);
+    padding:26px 26px 10px;
+  }
+  .ready-card h2{font-size:1.02rem;font-weight:700;letter-spacing:.02em;margin-bottom:6px}
+  .ready-card ul{list-style:none;margin:0;padding:0}
+  .ready-card li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:13px 0;border-top:1px solid rgba(196,191,224,.18);
+    font-size:.96rem;color:var(--on-navy-muted);
+  }
+  .ready-card li strong{color:#fff;font-weight:600}
+  .ready-card .tick{
+    flex:none;width:22px;height:22px;border-radius:50%;margin-top:2px;
+    background:rgba(139,92,246,.35);color:#ddd6fe;
+    display:flex;align-items:center;justify-content:center;
+  }
 
-h1 {
-    margin: 0;
-    color: #2c3e50;
-}
+  /* ---------- Sections ---------- */
+  section{padding:64px 0 8px}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+  .section-head h2{font-size:clamp(1.55rem,3.4vw,2rem);font-weight:800}
+  .section-head .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--accent-line),transparent);border-radius:2px;align-self:center}
+  .lede{color:var(--muted);max-width:44em}
+  .lede + .lede{margin-top:14px}
+  .lede strong{color:var(--ink)}
 
-.subtitle {
-    color: rgb(78, 77, 77);
-}
+  .course-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .course{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px 9px 12px;font-size:.92rem;font-weight:600;
+  }
+  .course .done{
+    width:20px;height:20px;border-radius:50%;background:var(--purple-soft);color:var(--purple);
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .course small{color:var(--muted);font-weight:500}
 
-h2 {
-    color: #4a90e2;
-    border-left: 4px solid #4a90e2;
-    padding-left: 10px;
-}
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .skill-card h3{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+  .skill-card .sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .chips li{
+    background:var(--purple-soft);color:var(--ink);
+    border-radius:999px;padding:6px 13px;font-size:.9rem;font-weight:600;
+  }
+  @media (prefers-color-scheme: dark){.chips li{color:#e6e1ff}}
 
-ul {
-    padding-left: 20px;
-}
+  /* Projects */
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .project{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;gap:10px;
+  }
+  .project.featured{
+    grid-column:1/-1;
+    background:linear-gradient(140deg,var(--navy-2),var(--navy) 70%);
+    color:var(--on-navy);border-color:transparent;
+  }
+  .project .kind{font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--purple)}
+  .project.featured .kind{color:var(--accent-line)}
+  .project h3{font-size:1.28rem;font-weight:700}
+  .project p{color:var(--muted);font-size:.98rem}
+  .project.featured p{color:var(--on-navy-muted)}
+  .project .tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:auto 0 0;padding:8px 0 0}
+  .project .tags li{
+    font-size:.82rem;font-weight:600;border:1px solid var(--line);
+    border-radius:999px;padding:4px 11px;color:var(--muted);
+  }
+  .project.featured .tags li{border-color:rgba(196,191,224,.4);color:#ddd6fe}
+  .project .visit{
+    align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+    min-height:44px;padding:10px 20px;border-radius:11px;margin-top:8px;
+    background:var(--purple);color:#fff;font-weight:700;text-decoration:none;font-size:.95rem;
+  }
+  .project .visit:hover{background:#7c3aed}
+  .project .live-note{font-size:.88rem;color:#86efac;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+  .live-note .dot{width:8px;height:8px;border-radius:50%;background:#4ade80}
 
-li {
-    margin: 8px 0;
-}
+  /* Education */
+  .edu{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 28px}
+  .edu-item{
+    display:grid;grid-template-columns:150px 1fr;gap:8px 28px;
+    padding:22px 0;border-top:1px solid var(--line);
+  }
+  .edu-item:first-child{border-top:none}
+  .edu-item .when{font-weight:700;color:var(--purple);font-family:"Archivo",sans-serif;font-size:.98rem;padding-top:2px}
+  .edu-item h3{font-size:1.1rem;font-weight:700}
+  .edu-item p{color:var(--muted);font-size:.96rem;margin-top:3px}
+  .edu-item .score{
+    display:inline-block;margin-top:8px;background:var(--purple-soft);
+    border-radius:999px;padding:3px 12px;font-size:.86rem;font-weight:700;
+  }
 
-button {
-    background: #4a90e2;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 8px;
-    cursor: pointer;
-}
+  /* Contact */
+  .contact-panel{
+    background:
+      radial-gradient(520px 300px at 8% -20%, rgba(139,92,246,.4), transparent 65%),
+      linear-gradient(150deg,var(--navy-2),var(--navy) 65%);
+    color:var(--on-navy);border-radius:24px;
+    padding:44px 40px;margin-bottom:64px;
+  }
+  .contact-panel h2{font-size:clamp(1.6rem,3.6vw,2.15rem);font-weight:800}
+  .contact-panel .lede{color:var(--on-navy-muted);margin-top:12px}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .contact-lines{margin-top:30px;border-top:1px solid rgba(196,191,224,.22);padding-top:8px}
+  .contact-line{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;
+    padding:13px 0;border-bottom:1px solid rgba(196,191,224,.14);
+  }
+  .contact-line:last-child{border-bottom:none}
+  .contact-line .label{width:86px;flex:none;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-line)}
+  .contact-line a{color:#fff;text-decoration:none;font-weight:600;padding:6px 0;min-height:36px;display:inline-flex;align-items:center;word-break:break-all}
+  .contact-line a:hover{text-decoration:underline;text-underline-offset:3px}
+  .copy-btn{
+    margin-left:auto;background:transparent;border:1px solid rgba(196,191,224,.45);
+    color:#ddd6fe;border-radius:9px;min-height:38px;padding:7px 15px;
+    font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+  }
+  .copy-btn:hover{border-color:#c4bfe0;color:#fff}
 
-button:hover {
-    background: #357abd;
-}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.92rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 
+  /* Sections are always visible — no scroll-reveal hiding, so the page
+     reads correctly in full-page captures, print, and without JS. */
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:34px;padding:48px 0 48px}
+    .skills-grid{grid-template-columns:1fr}
+    .projects{grid-template-columns:1fr}
+    .project.featured{grid-column:auto}
+    section{padding-top:50px}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .nav a{padding:8px 10px;font-size:.9rem}
+    .nav .nav-cta{padding:8px 15px}
+    .edu{padding:4px 20px}
+    .edu-item{grid-template-columns:1fr;gap:2px}
+    .contact-panel{padding:34px 24px;border-radius:20px}
+    .contact-line .label{width:100%}
+    .copy-btn{margin-left:0}
+    .hero-ctas .btn{flex:1 1 auto}
+    .contact-actions .btn{flex:1 1 100%}
+  }
 </style>
+</head>
 <body>
-        <div class="container">
 
-        <div class="card">
-            <h1>Ishrath Afridha Hussain</h1>
-            <p class="subtitle">BCA Student | Web Development Learner</p>
-        </div>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap nav-inner">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</nav>
 
-        <div class="card">
-            <h2>About Me</h2>
-            <p>I am a BCA student passionate about web development and learning new technologies.</p>
-        </div>
-
-        <div class="card">
-            <h2>Skills</h2>
-            <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>MS Excel</li>
-                <li>MS Word</li>
-                <li>PowerPoint</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h2>Projects</h2>
-            <ul>
-                <li>Excel Billing System</li>
-                <li>Web Design Projects</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h2>Contact</h2>
-            <p>Email: afridhaishrath@gmail.com</p>
-            <a href="Ishrath Afridha Hussain B Resume.pdf" download>
-                <button>Download Resume</button>
-            </a>
-        </div>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="open-badge"><span class="dot" aria-hidden="true"></span>Open to remote work</span>
+      <h1>Ishrath Afridha Hussain&nbsp;B</h1>
+      <p class="headline"><strong>Full Stack Developer</strong> and <strong>non-voice customer support</strong> professional (chat &amp; email). BCA student based in Chennai, India.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#projects">View my projects</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="hero-contact">
+        <a href="mailto:afridhaishrath@gmail.com">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          afridhaishrath@gmail.com
+        </a>
+        <a href="tel:+919840519387">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 98405 19387
+        </a>
+        <a href="https://www.linkedin.com/in/ishrath-afridha/" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          LinkedIn
+        </a>
+      </div>
     </div>
 
+    <aside class="ready-card" aria-label="Work readiness">
+      <h2>Ready to start remotely</h2>
+      <ul>
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Based in Chennai, India</strong> — working fully remote</span></li>
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Own laptop</strong> with a stable internet connection</span></li>
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Comfortable with <strong>rotational and night shifts</strong></span></li>
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Speaks <strong>English, Tamil and Urdu</strong></span></li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section id="about" class="wrap reveal">
+    <div class="section-head"><h2>About me</h2><span class="rule" aria-hidden="true"></span></div>
+    <p class="lede">I am a <strong>BCA student at the University of Mysore</strong> (2024–2027, pursuing) who has <strong>completed a Full Stack Development course</strong> and builds real, working websites — including a live business site for a construction company.</p>
+    <p class="lede">Alongside web development, I am looking for <strong>remote non-voice customer support</strong> work in chat and email, where clear written communication and careful problem-solving matter most. I work from home in Chennai with my own laptop and stable internet, and I am comfortable with rotational and night shifts.</p>
+    <div class="course-row" aria-label="Completed courses and certificates">
+      <span class="course"><span class="done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Full Stack Development <small>· completed</small></span>
+      <span class="course"><span class="done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>MS Office <small>· completed</small></span>
+      <span class="course"><span class="done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Canva Essentials <small>· certificate</small></span>
+      <span class="course"><span class="done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>AI Essentials <small>· certificate</small></span>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap reveal">
+    <div class="section-head"><h2>Skills</h2><span class="rule" aria-hidden="true"></span></div>
+    <div class="skills-grid">
+      <article class="skill-card">
+        <h3>Web development</h3>
+        <p class="sub">Building responsive, real-world websites</p>
+        <ul class="chips">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Responsive web design</li>
+        </ul>
+      </article>
+      <article class="skill-card">
+        <h3>Support &amp; office</h3>
+        <p class="sub">Chat and email support, done carefully</p>
+        <ul class="chips">
+          <li>Written English communication</li>
+          <li>Problem-solving</li>
+          <li>Data entry</li>
+          <li>MS Excel</li>
+          <li>MS Office</li>
+        </ul>
+      </article>
+      <article class="skill-card">
+        <h3>Languages</h3>
+        <p class="sub">For customers across regions</p>
+        <ul class="chips">
+          <li>English</li>
+          <li>Tamil</li>
+          <li>Urdu</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap reveal">
+    <div class="section-head"><h2>Projects</h2><span class="rule" aria-hidden="true"></span></div>
+    <div class="projects">
+
+      <article class="project featured">
+        <p class="kind">Live business website</p>
+        <h3>Crescent Homes</h3>
+        <p>A complete website for a construction company, covering services, projects, FAQs and customer enquiries. I coordinated the content, connected the custom domain and verified the live site end to end.</p>
+        <span class="live-note"><span class="dot" aria-hidden="true"></span>Live at crescenthomes.in</span>
+        <ul class="tags">
+          <li>Business website</li>
+          <li>Custom domain</li>
+          <li>Enquiry flow</li>
+          <li>FAQ</li>
+        </ul>
+        <a class="visit" href="https://crescenthomes.in/" target="_blank" rel="noopener">Visit the live site
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </article>
+
+      <article class="project">
+        <p class="kind">Platform prototype</p>
+        <h3>Future Connect — Medical Tourism Platform</h3>
+        <p>A working prototype for a medical-tourism service: public website, patient portal, enquiry workflow, hospital and doctor management, and an admin dashboard — in English and Arabic, using dummy data.</p>
+        <ul class="tags">
+          <li>Patient portal</li>
+          <li>Admin dashboard</li>
+          <li>English / Arabic</li>
+          <li>Enquiry workflow</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <p class="kind">Web design</p>
+        <h3>Responsive Portfolio Website</h3>
+        <p>A personal portfolio built with HTML and CSS, designed to look clean and read well on phones, tablets and desktops alike.</p>
+        <ul class="tags">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>Responsive layout</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <p class="kind">Excel automation</p>
+        <h3>Automated Excel Billing System</h3>
+        <p>A billing workbook that automates GST and grand-total calculations, with clean formatting and filters so records are easy to search and check.</p>
+        <ul class="tags">
+          <li>MS Excel</li>
+          <li>GST automation</li>
+          <li>Filters</li>
+          <li>Formatting</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="education" class="wrap reveal">
+    <div class="section-head"><h2>Education</h2><span class="rule" aria-hidden="true"></span></div>
+    <div class="edu">
+      <div class="edu-item">
+        <p class="when">2024 – 2027</p>
+        <div>
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p>University of Mysore · pursuing</p>
+        </div>
+      </div>
+      <div class="edu-item">
+        <p class="when">2023</p>
+        <div>
+          <h3>Class XII</h3>
+          <p>National Institute of Open Schooling (NIOS)</p>
+          <span class="score">81%</span>
+        </div>
+      </div>
+      <div class="edu-item">
+        <p class="when">2019</p>
+        <div>
+          <h3>Class X</h3>
+          <p>National Institute of Open Schooling (NIOS)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap reveal">
+    <div class="contact-panel">
+      <h2>Let&rsquo;s work together</h2>
+      <p class="lede">I am open to remote roles in non-voice customer support (chat &amp; email) and web development. The fastest way to reach me is email — I reply in writing, carefully and promptly.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:afridhaishrath@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ishrath-afridha/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+      <div class="contact-lines">
+        <div class="contact-line">
+          <span class="label">Email</span>
+          <a href="mailto:afridhaishrath@gmail.com">afridhaishrath@gmail.com</a>
+          <button class="copy-btn" type="button" id="copyEmail">Copy email</button>
+        </div>
+        <div class="contact-line">
+          <span class="label">Phone</span>
+          <a href="tel:+919840519387">+91 98405 19387</a>
+        </div>
+        <div class="contact-line">
+          <span class="label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/ishrath-afridha/" target="_blank" rel="noopener">linkedin.com/in/ishrath-afridha</a>
+        </div>
+        <div class="contact-line">
+          <span class="label">Location</span>
+          <span style="font-weight:600;color:#fff;padding:6px 0">Chennai, India · Remote</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ishrath Afridha Hussain B</span>
+    <span>Chennai, India · Open to remote work</span>
+  </div>
+</footer>
+
+<script>
+  // Copy email to clipboard with in-page feedback.
+  var copyBtn = document.getElementById('copyEmail');
+  copyBtn.addEventListener('click', function () {
+    var email = 'afridhaishrath@gmail.com';
+    function done() {
+      copyBtn.textContent = 'Copied';
+      setTimeout(function () { copyBtn.textContent = 'Copy email'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, function () { fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = email;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { copyBtn.textContent = email; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Highlight the nav link for the section in view.
+  var navLinks = document.querySelectorAll('.nav a[href^="#"]');
+  var sections = [];
+  navLinks.forEach(function (link) {
+    var target = document.querySelector(link.getAttribute('href'));
+    if (target) sections.push({ link: link, target: target });
+  });
+  if ('IntersectionObserver' in window && sections.length) {
+    var navIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          sections.forEach(function (s) {
+            s.link.classList.toggle('active', s.target === entry.target);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(function (s) { navIo.observe(s.target); });
+  }
+</script>
 </body>
 </html>
